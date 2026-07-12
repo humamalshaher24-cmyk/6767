@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Lamar 💞</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6e8,#ffffff);
+height:100vh;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+transition:.7s;
+}
+
+.hidden{
+transform:translateX(100%);
+opacity:0;
+pointer-events:none;
+}
+
+h1{
+font-size:45px;
+color:#ff4f8b;
+margin-bottom:30px;
+text-shadow:0 0 15px white;
+animation:float 2.5s infinite ease-in-out;
+}
+
+.circle{
+width:220px;
+height:220px;
+border-radius:50%;
+background:white;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+font-size:28px;
+font-weight:bold;
+color:#ff4f8b;
+box-shadow:0 0 40px rgba(255,105,180,.35);
+margin-bottom:40px;
+animation:pulse 2s infinite;
+}
+
+button{
+padding:18px 42px;
+border:none;
+border-radius:40px;
+background:#ff5f9a;
+color:white;
+font-size:20px;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 10px 30px rgba(255,105,180,.45);
+}
+
+button:hover{
+transform:scale(1.08);
+background:#ff3f84;
+}
+
+.msg{
+font-size:36px;
+color:#ff4f8b;
+text-align:center;
+padding:20px;
+max-width:90%;
+font-weight:700;
+}
+
+.small{
+margin-top:35px;
+font-size:24px;
+color:#ff6aa8;
+}
+
+.emoji{
+position:absolute;
+font-size:34px;
+animation:fall linear infinite;
+opacity:.8;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.08);
+}
+}
+
+@keyframes float{
+50%{
+transform:translateY(-8px);
+}
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px);
+}
+100%{
+transform:translateY(120vh);
+}
+}
+</style>
+
+</head>
+<body>
+
+<div id="emojis"></div>
+
+<div class="page" id="page1">
+
+<h1>hellooo lolyy</h1>
+
+<div class="circle">
+Would you be mine?
+</div>
+
+<button onclick="next(2)">
+Click if you agree
+</button>
+
+</div>
+
+<div class="page hidden" id="page2">
+
+<div class="msg">
+I wanna be u'rss 😋👅💞
+</div>
+
+<br><br>
+
+<div class="circle" style="width:190px;height:190px;font-size:23px;">
+Go to the next level
+</div>
+
+<button onclick="next(3)">
+Continue ❤️
+</button>
+
+</div>
+
+<div class="page hidden" id="page3">
+
+<div class="msg">
+Btw I like before even know ur name 😺
+</div>
+
+<div class="small">
+From <b>Humam</b> to <b>Lamar</b> 💞
+</div>
+
+</div>
+
+<script>
+
+function next(n){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.add("hidden");
+});
+
+document.getElementById("page"+n).classList.remove("hidden");
+
+}
+
+const list=["💞","🩷","🤍","💮","🌸","🌷"];
+
+for(let i=0;i<40;i++){
+
+let e=document.createElement("div");
+
+e.className="emoji";
+
+e.innerHTML=list[Math.floor(Math.random()*list.length)];
+
+e.style.left=Math.random()*100+"vw";
+
+e.style.animationDuration=(4+Math.random()*6)+"s";
+
+e.style.animationDelay=Math.random()*5+"s";
+
+e.style.fontSize=(25+Math.random()*20)+"px";
+
+document.getElementById("emojis").appendChild(e);
+
+}
+
+</script>
+
+</body>
+</html>
